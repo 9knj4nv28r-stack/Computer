@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#071a3d">
+<title>Computer Hub | Shop. Repair. Design. Print.</title>
+
+<style>
+:root{
+--navy:#071a3d;
+--blue:#10356f;
+--orange:#ff914d;
+--bg:#f5f7fb;
+--card:#fff;
+--text:#0b1324;
+--muted:#667085;
+--line:#e4e8ef;
+--green:#20c878;
+--shadow:0 22px 60px #071a3d18
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
+
+html{
+scroll-behavior:smooth
+}
+
+body{
+font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.5
+}
+
+body.dark{
+--bg:#07101f;
+--card:#0e1a2e;
+--text:#f6f8fc;
+--muted:#aab5c7;
+--line:#ffffff18;
+--shadow:0 22px 60px #0008
+}
+
+a{
+text-decoration:none;
+color:inherit
+}
+
+button,
+input,
+select,
+textarea{
+font:inherit
+}
+
+button{
+cursor:pointer
+}
+
+.wrap{
+width:min(1400px,92%);
+margin:auto
+}
+
+.top{
+background:var(--navy);
+color:#fff;
+padding:8px 4%;
+font-size:12px;
+display:flex;
+justify-content:space-between;
+gap:20px
+}
+
+.nav{
+position:sticky;
+top:0;
+z-index:1000;
+background:#ffffffea;
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line)
+}
+
+body.dark .nav{
+background:#0b1729e8
+}
+
+.navin{
+height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px
+}
+
+.logo{
+width:180px;
+height:58px;
+object-fit:contain
+}
+
+.links{
+display:flex;
+gap:24px;
+font-size:13px;
+font-weight:850
+}
+
+.links a:hover{
+color:var(--orange)
+}
+
+.actions{
+display:flex;
+gap:7px
+}
+
+.ib{
+position:relative;
+width:42px;
+height:42px;
+border:1px solid var(--line);
+border-radius:12px;
+background:var(--card);
+color:var(--text)
+}
+
+.count{
+position:absolute;
+top:-6px;
+right:-6px;
+background:var(--orange);
+color:#fff;
+min-width:19px;
+height:19px;
+border-radius:50%;
+font-size:10px;
+display:grid;
+place-items:center
+}
+
+.menu{
+display:none
+}
+
+.hero{
+color:#fff;
+background:
+radial-gradient(circle at 82% 18%,#ff914d55,transparent 24%),
+radial-gradient(circle at 15% 85%,#2361bd55,transparent 28%),
+linear-gradient(135deg,#061632,#0d2c61 60%,#071a3d);
+overflow:hidden
+}
+
+.heroIn{
+min-height:670px;
+padding:90px 0 120px;
+display:grid;
+grid-template-columns:1.05fr .95fr;
+align-items:center;
+gap:60px
+}
+
+.pill{
+display:inline-flex;
+gap:9px;
+align-items:center;
+padding:8px 13px;
+border:1px solid #ffffff2b;
+background:#ffffff12;
+border-radius:99px;
+font-size:10px;
+font-weight:900;
+letter-spacing:1.4px
+}
+
+.dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#38e18a;
+box-shadow:0 0 14px #38e18a
+}
+
+.hero h1{
+font-size:clamp(48px,7vw,88px);
+line-height:.94;
+letter-spacing:-5px;
+margin:22px 0
+}
+
+.hero h1 span{
+color:var(--orange)
+}
+
+.hero p{
+max-width:650px;
+color:#d7e0ef;
+font-size:17px;
+line-height:1.8;
+margin-bottom:30px
+}
+
+.buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap
+}
+
+.btn{
+border:0;
+border-radius:12px;
+padding:13px 18px;
+font-weight:900;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+transition:.25s
+}
+
+.btn:hover{
+transform:translateY(-3px)
+}
+
+.primary{
+background:var(--orange);
+color:#fff;
+box-shadow:0 14px 35px #ff914d3d
+}
+
+.outline{
+background:#ffffff0b;
+color:#fff;
+border:1px solid #ffffff40
+}
+
+.navy{
+background:var(--navy);
+color:#fff
+}
+
+.white{
+background:#fff;
+color:var(--navy)
+}
+
+.visual{
+height:480px;
+position:relative
+}
+
+.screen{
+position:absolute;
+right:0;
+top:35px;
+width:88%;
+height:360px;
+padding:24px;
+border:1px solid #ffffff28;
+border-radius:30px;
+background:#ffffff10;
+backdrop-filter:blur(20px);
+transform:rotate(2deg);
+box-shadow:0 40px 90px #0006
+}
+
+.screenInner{
+height:240px;
+border-radius:20px;
+background:linear-gradient(145deg,#183f82,#071a3d);
+padding:18px;
+border:1px solid #ffffff16
+}
+
+.bars{
+display:flex;
+gap:6px
+}
+
+.bars i{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#ffffff45
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:25px
+}
+
+.dashboard div{
+height:72px;
+border-radius:13px;
+background:#ffffff0d;
+border:1px solid #ffffff0d
+}
+
+.dashboard .wide{
+grid-column:1/-1;
+background:linear-gradient(90deg,#ff914d55,#ffffff08)
+}
+
+.float{
+position:absolute;
+padding:17px;
+border:1px solid #ffffff28;
+background:#ffffff12;
+backdrop-filter:blur(15px);
+border-radius:18px
+}
+
+.f1{
+left:0;
+bottom:8px
+}
+
+.f2{
+right:0;
+top:0
+}
+
+.float b{
+display:block;
+font-size:22px
+}
+
+.float small{
+color:#d8e0ee
+}
+
+.quick{
+margin-top:-55px;
+position:relative;
+z-index:4
+}
+
+.quickGrid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+background:var(--card);
+border:1px solid var(--line);
+border-radius:24px;
+box-shadow:var(--shadow);
+overflow:hidden
+}
+
+.quickItem{
+padding:23px;
+display:flex;
+gap:12px;
+align-items:center;
+border-right:1px solid var(--line)
+}
+
+.quickItem:last-child{
+border:0
+}
+
+.qicon{
+width:48px;
+height:48px;
+border-radius:14px;
+background:#fff0e6;
+display:grid;
+place-items:center;
+font-size:21px
+}
+
+.quickItem strong{
+display:block;
+font-size:14px
+}
+
+.quickItem small{
+color:var(--muted);
+font-size:12px
+}
+
+section{
+padding:100px 0
+}
+
+.headrow{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:30px;
+margin-bottom:36px
+}
+
+.kicker{
+color:var(--orange);
+font-size:11px;
+font-weight:950;
+text-transform:uppercase;
+letter-spacing:2px;
+margin-bottom:9px
+}
+
+.h2{
+font-size:clamp(32px,4.5vw,58px);
+line-height:1;
+letter-spacing:-3px
+}
+
+.desc{
+max-width:560px;
+color:var(--muted);
+line-height:1.75
+}
+
+.cats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px
+}
+
+.cat{
+padding:25px;
+min-height:220px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:22px;
+transition:.3s
+}
+
+.cat:hover,
+.product:hover,
+.feature:hover{
+transform:translateY(-6px);
+box-shadow:var(--shadow)
+}
+
+.cat .num{
+font-size:11px;
+color:#aab3c2;
+font-weight:900
+}
+
+.cat .emo{
+font-size:40px;
+margin:25px 0 15px
+}
+
+.cat p,
+.product p,
+.feature p{
+font-size:13px;
+color:var(--muted);
+line-height:1.65;
+margin-top:7px
+}
+
+.shop{
+background:var(--card)
+}
+
+.tools{
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:28px
+}
+
+.search{
+display:flex;
+align-items:center;
+gap:7px;
+width:370px;
+max-width:100%;
+padding:0 13px;
+border:1px solid var(--line);
+border-radius:12px;
+background:var(--bg)
+}
+
+.search input{
+border:0;
+outline:0;
+background:transparent;
+color:var(--text);
+width:100%;
+padding:13px
+}
+
+.filters{
+display:flex;
+gap:7px;
+flex-wrap:wrap
+}
+
+.filter{
+border:1px solid var(--line);
+background:var(--bg);
+color:var(--text);
+padding:9px 13px;
+border-radius:99px;
+font-size:12px;
+font-weight:850
+}
+
+.filter.active,
+.filter:hover{
+background:var(--navy);
+color:#fff
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px
+}
+
+.product{
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:20px;
+overflow:hidden;
+transition:.3s
+}
+
+.pimg{
+height:205px;
+display:grid;
+place-items:center;
+font-size:72px;
+background:linear-gradient(145deg,#edf1f7,#fff);
+position:relative
+}
+
+.tag{
+position:absolute;
+top:12px;
+left:12px;
+background:var(--orange);
+color:#fff;
+padding:6px 8px;
+border-radius:7px;
+font-size:9px;
+font-weight:900
+}
+
+.pbody{
+padding:18px
+}
+
+.pcat{
+color:var(--orange);
+font-size:9px;
+text-transform:uppercase;
+letter-spacing:1px;
+font-weight:900
+}
+
+.product h3{
+font-size:16px;
+margin:6px 0
+}
+
+.pfoot{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:14px
+}
+
+.price{
+font-weight:950;
+color:var(--navy)
+}
+
+body.dark .price{
+color:#fff
+}
+
+.add{
+width:38px;
+height:38px;
+border:0;
+border-radius:10px;
+background:var(--navy);
+color:#fff;
+font-size:20px
+}
+
+.pactions{
+display:flex;
+gap:6px;
+margin-top:9px
+}
+
+.pactions button{
+flex:1
+}
+
+.services{
+background:var(--bg)
+}
+
+.serviceGrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px
+}
+
+.service{
+padding:30px;
+border-radius:24px;
+color:#fff;
+min-height:275px;
+background:linear-gradient(145deg,#071a3d,#173d7a)
+}
+
+.service:nth-child(2){
+background:linear-gradient(145deg,#d95f23,#ff9b61)
+}
+
+.service:nth-child(3){
+background:linear-gradient(145deg,#111827,#334155)
+}
+
+.service:nth-child(4){
+background:linear-gradient(145deg,#0b3c66,#1685c7)
+}
+
+.service:nth-child(5){
+background:linear-gradient(145deg,#172554,#4f46e5)
+}
+
+.service:nth-child(6){
+background:linear-gradient(145deg,#334155,#0f172a)
+}
+
+.service .emo{
+font-size:40px;
+margin-bottom:20px
+}
+
+.service p{
+font-size:13px;
+color:#ffffffc7;
+line-height:1.7;
+margin:7px 0 18px
+}
+
+.about{
+background:var(--navy);
+color:#fff
+}
+
+.aboutGrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:75px;
+align-items:center
+}
+
+.about .h2{
+color:#fff
+}
+
+.about p{
+color:#cbd5e1;
+line-height:1.8;
+margin:17px 0
+}
+
+.checks{
+display:grid;
+gap:12px;
+margin-top:24px
+}
+
+.check{
+display:flex;
+gap:10px;
+align-items:center
+}
+
+.check i{
+width:26px;
+height:26px;
+border-radius:50%;
+background:#ff914d22;
+color:var(--orange);
+display:grid;
+place-items:center;
+font-style:normal
+}
+
+.stats{
+padding:25px;
+border-radius:28px;
+border:1px solid #ffffff18;
+background:#ffffff08
+}
+
+.statGrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px
+}
+
+.stat{
+padding:24px;
+border-radius:18px;
+background:#ffffff08
+}
+
+.stat strong{
+display:block;
+font-size:35px;
+color:var(--orange)
+}
+
+.stat small{
+color:#cbd5e1
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px
+}
+
+.feature{
+padding:28px;
+border:1px solid var(--line);
+background:var(--card);
+border-radius:22px;
+transition:.3s
+}
+
+.feature .emo{
+font-size:30px
+}
+
+.feature h3{
+margin:15px 0 7px
+}
+
+.process{
+background:var(--bg)
+}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(4,1fr)
+}
+
+.step{
+padding:28px;
+border-top:2px solid var(--line);
+position:relative
+}
+
+.step:before{
+content:"";
+position:absolute;
+top:-8px;
+left:28px;
+width:14px;
+height:14px;
+background:var(--orange);
+border-radius:50%;
+box-shadow:0 0 0 6px var(--bg)
+}
+
+.step b{
+font-size:11px;
+color:var(--orange)
+}
+
+.step h3{
+margin:17px 0 7px
+}
+
+.step p{
+font-size:13px;
+color:var(--muted)
+}
+
+.faq{
+max-width:900px;
+margin:auto
+}
+
+.faqItem{
+border-bottom:1px solid var(--line)
+}
+
+.faqQ{
+width:100%;
+border:0;
+background:transparent;
+color:var(--text);
+padding:20px 0;
+display:flex;
+justify-content:space-between;
+text-align:left;
+font-weight:900
+}
+
+.faqA{
+display:none;
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+padding:0 0 20px
+}
+
+.faqItem.open .faqA{
+display:block
+}
+
+.plus{
+transition:.2s
+}
+
+.faqItem.open .plus{
+transform:rotate(45deg)
+}
+
+.contact{
+background:var(--bg)
+}
+
+.contactGrid{
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:20px
+}
+
+.info{
+background:var(--navy);
+color:#fff;
+padding:35px;
+border-radius:26px
+}
+
+.info h2{
+font-size:42px;
+letter-spacing:-2px
+}
+
+.info p{
+color:#cbd5e1;
+margin:10px 0;
+line-height:1.7
+}
+
+.details{
+display:grid;
+gap:16px;
+margin-top:25px
+}
+
+.detail{
+display:flex;
+gap:12px
+}
+
+.dicon{
+width:42px;
+height:42px;
+border-radius:12px;
+background:#ffffff12;
+display:grid;
+place-items:center;
+flex-shrink:0
+}
+
+.detail small{
+display:block;
+color:#94a3b8
+}
+
+.form{
+background:var(--card);
+border:1px solid var(--line);
+padding:35px;
+border-radius:26px
+}
+
+.formGrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px
+}
+
+.field.full{
+grid-column:1/-1
+}
+
+.field label{
+display:block;
+font-size:12px;
+font-weight:850;
+margin-bottom:7px
+}
+
+.field input,
+.field select,
+.field textarea{
+width:100%;
+padding:13px;
+border:1px solid var(--line);
+border-radius:11px;
+outline:0;
+background:var(--bg);
+color:var(--text)
+}
+
+.field textarea{
+min-height:130px;
+resize:vertical
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+border-color:var(--orange)
+}
+
+footer{
+background:#040e20;
+color:#fff;
+padding:65px 0 25px
+}
+
+.footGrid{
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr 1fr;
+gap:40px
+}
+
+.footLogo{
+width:180px;
+height:60px;
+object-fit:contain;
+filter:brightness(0) invert(1);
+margin-bottom:14px
+}
+
+.foot p{
+color:#94a3b8;
+font-size:13px;
+line-height:1.7
+}
+
+.flinks{
+display:grid;
+gap:10px;
+margin-top:15px
+}
+
+.flinks a{
+color:#94a3b8;
+font-size:13px
+}
+
+.flinks a:hover{
+color:var(--orange)
+}
+
+.bottom{
+max-width:1400px;
+margin:45px auto 0;
+padding-top:20px;
+border-top:1px solid #ffffff10;
+display:flex;
+justify-content:space-between;
+color:#64748b;
+font-size:12px
+}
+
+.floatwa{
+position:fixed;
+right:20px;
+bottom:20px;
+width:58px;
+height:58px;
+border-radius:50%;
+background:#25d366;
+color:#fff;
+display:grid;
+place-items:center;
+font-size:25px;
+z-index:900;
+box-shadow:0 15px 35px #25d36655
+}
+
+.up{
+position:fixed;
+right:20px;
+bottom:90px;
+width:42px;
+height:42px;
+border:0;
+border-radius:50%;
+background:var(--navy);
+color:#fff;
+z-index:899;
+display:none
+}
+
+.toast{
+position:fixed;
+left:50%;
+bottom:24px;
+transform:translate(-50%,100px);
+background:var(--navy);
+color:#fff;
+padding:12px 18px;
+border-radius:12px;
+z-index:5000;
+opacity:0;
+transition:.3s;
+font-size:13px
+}
+
+.toast.show{
+transform:translate(-50%,0);
+opacity:1
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:#0008;
+z-index:3000;
+opacity:0;
+visibility:hidden;
+transition:.25s
+}
+
+.overlay.show{
+opacity:1;
+visibility:visible
+}
+
+.drawer{
+position:absolute;
+right:0;
+top:0;
+height:100%;
+width:430px;
+max-width:100%;
+background:var(--card);
+color:var(--text);
+padding:25px;
+overflow:auto;
+transform:translateX(100%);
+transition:.3s
+}
+
+.overlay.show .drawer{
+transform:translateX(0)
+}
+  .drawerHead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--line);
+padding-bottom:18px
+}
+
+.close{
+width:38px;
+height:38px;
+border:0;
+border-radius:50%;
+background:var(--bg);
+color:var(--text)
+}
+
+.cartItems{
+flex:1;
+overflow:auto;
+padding:15px 0
+}
+
+.cartItem{
+display:flex;
+gap:10px;
+align-items:center;
+padding:14px 0;
+border-bottom:1px solid var(--line)
+}
+
+.ciIcon{
+width:52px;
+height:52px;
+border-radius:12px;
+background:var(--bg);
+display:grid;
+place-items:center;
+font-size:25px
+}
+
+.ciInfo{
+flex:1
+}
+
+.ciInfo strong{
+display:block;
+font-size:13px
+}
+
+.ciInfo small{
+color:var(--muted)
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:6px;
+margin-top:6px
+}
+
+.qty button{
+width:25px;
+height:25px;
+border:1px solid var(--line);
+background:var(--bg);
+color:var(--text);
+border-radius:7px
+}
+
+.cartFoot{
+border-top:1px solid var(--line);
+padding-top:18px
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+font-weight:900;
+margin-bottom:14px
+}
+
+.modal{
+position:fixed;
+inset:0;
+z-index:4000;
+background:#0008;
+display:none;
+place-items:center;
+padding:20px
+}
+
+.modal.show{
+display:grid
+}
+
+.modalBox{
+width:min(650px,100%);
+background:var(--card);
+color:var(--text);
+border-radius:25px;
+padding:28px;
+box-shadow:0 30px 100px #0007
+}
+
+.modalTop{
+display:flex;
+justify-content:space-between
+}
+
+.modalProduct{
+display:grid;
+grid-template-columns:180px 1fr;
+gap:25px;
+margin-top:20px
+}
+
+.modalIcon{
+height:180px;
+background:var(--bg);
+border-radius:18px;
+display:grid;
+place-items:center;
+font-size:70px
+}
+
+.modalProduct p{
+color:var(--muted);
+margin:10px 0 20px;
+line-height:1.7
+}
+
+.loader{
+position:fixed;
+inset:0;
+background:var(--navy);
+display:grid;
+place-items:center;
+z-index:9999;
+transition:.5s
+}
+
+.loader.hide{
+opacity:0;
+visibility:hidden
+}
+
+.loader img{
+width:210px;
+height:90px;
+object-fit:contain;
+filter:brightness(0) invert(1)
+}
+
+.spinner{
+width:42px;
+height:42px;
+border:4px solid #ffffff22;
+border-top-color:var(--orange);
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin:20px auto 0
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+@media(max-width:1100px){
+.heroIn{grid-template-columns:1fr}
+.visual{max-width:650px;width:100%;margin:auto}
+.products{grid-template-columns:repeat(3,1fr)}
+.cats{grid-template-columns:repeat(2,1fr)}
+.quickGrid{grid-template-columns:repeat(2,1fr)}
+.quickItem:nth-child(2){border-right:0}
+.serviceGrid{grid-template-columns:repeat(2,1fr)}
+.footGrid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:800px){
+.top{display:none}
+.links{
+position:fixed;
+left:0;
+right:0;
+top:76px;
+background:var(--card);
+padding:25px;
+display:flex;
+flex-direction:column;
+gap:15px;
+transform:translateY(-150%);
+transition:.3s;
+box-shadow:var(--shadow)
+}
+.links.open{transform:translateY(0)}
+.menu{display:block}
+.heroIn{padding-top:70px}
+.aboutGrid,.contactGrid{grid-template-columns:1fr}
+.features{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}
+.products{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+section{padding:70px 0}
+.navin{height:68px}
+.logo{width:145px}
+.hero h1{
+font-size:50px;
+letter-spacing:-3px
+}
+.hero p{font-size:15px}
+.visual{height:370px}
+.screen{
+height:285px;
+width:90%;
+padding:18px
+}
+.screenInner{height:185px}
+.quickGrid,.cats,.products,.serviceGrid,.steps{
+grid-template-columns:1fr
+}
+.quickItem{
+border-right:0;
+border-bottom:1px solid var(--line)
+}
+.quickItem:last-child{border-bottom:0}
+.headrow{display:block}
+.desc{margin-top:15px}
+.tools{display:block}
+.search{
+width:100%;
+margin-bottom:10px
+}
+.formGrid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.footGrid{grid-template-columns:1fr}
+.bottom{display:block}
+.bottom span{
+display:block;
+margin-top:7px
+}
+.modalProduct{grid-template-columns:1fr}
+.modalIcon{height:150px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div>
+<img class="loaderLogo" alt="Computer Hub">
+<div class="spinner"></div>
+</div>
+</div>
+
+<div class="top">
+<div>📍 Hlotse, Leribe, Lesotho • Tlasa Lesotho Funeral Services</div>
+<div>📞 +266 53818152 &nbsp; | &nbsp; ✉ computerhubh@gmail.com</div>
+</div>
+
+<nav class="nav">
+<div class="wrap navin">
+
+<a href="#home">
+<img id="mainLogo" class="logo" alt="Computer Hub Logo">
+</a>
+
+<div class="links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="actions">
+<button class="ib menu" id="menuBtn" aria-label="Menu">☰</button>
+<button class="ib" id="themeBtn" aria-label="Dark mode">◐</button>
+<button class="ib" id="cartBtn" aria-label="Shopping cart">
+🛒
+<span class="count" id="cartCount">0</span>
+</button>
+</div>
+
+</div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+<div class="wrap heroIn">
+
+<div>
+<div class="pill">
+<span class="dot"></span>
+YOUR LOCAL TECH & PRINTING PARTNER
+</div>
+
+<h1>
+Technology.<br>
+Design.<br>
+<span>Made Simple.</span>
+</h1>
+
+<p>
+Computer Hub provides professional printing, graphic design,
+IT equipment, POS solutions, computer repairs, technical support
+and business technology solutions — all under one roof.
+</p>
+
+<div class="buttons">
+<a href="#shop" class="btn primary">Explore Shop →</a>
+<a href="https://wa.me/26653818152?text=Hello%20Computer%20Hub,%20I%20would%20like%20to%20make%20an%20enquiry." class="btn outline" target="_blank">
+💬 WhatsApp Us
+</a>
+</div>
+</div>
+
+<div class="visual">
+
+<div class="screen">
+<div class="screenInner">
+<div class="bars">
+<i></i><i></i><i></i>
+</div>
+
+<div class="dashboard">
+<div></div>
+<div></div>
+<div class="wide"></div>
+<div></div>
+<div></div>
+</div>
+</div>
+</div>
+
+<div class="float f1">
+<b>Fast & Reliable</b>
+<small>Technology solutions that work.</small>
+</div>
+
+<div class="float f2">
+<b>24/7</b>
+<small>Digital convenience</small>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<div class="quick">
+<div class="wrap">
+
+<div class="quickGrid">
+
+<div class="quickItem">
+<div class="qicon">🖨️</div>
+<div>
+<strong>Professional Printing</strong>
+<small>Quality prints for every need</small>
+</div>
+</div>
+
+<div class="quickItem">
+<div class="qicon">💻</div>
+<div>
+<strong>IT Equipment</strong>
+<small>Laptops, printers & accessories</small>
+</div>
+</div>
+
+<div class="quickItem">
+<div class="qicon">🎨</div>
+<div>
+<strong>Graphic Design</strong>
+<small>Creative designs that stand out</small>
+</div>
+</div>
+
+<div class="quickItem">
+<div class="qicon">🔧</div>
+<div>
+<strong>Repairs & Support</strong>
+<small>Professional technical assistance</small>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<section>
+<div class="wrap">
+
+<div class="headrow">
+<div>
+<div class="kicker">What We Do</div>
+<h2 class="h2">Everything your<br>business needs.</h2>
+</div>
+
+<p class="desc">
+From printing documents to setting up complete business
+technology systems, Computer Hub helps individuals,
+students and businesses work smarter.
+</p>
+</div>
+
+<div class="cats">
+
+<a class="cat" href="#shop">
+<div class="num">01 / SHOP</div>
+<div class="emo">💻</div>
+<h3>Computers & Laptops</h3>
+<p>
+Reliable laptops, desktops and computer equipment
+for work, school and business.
+</p>
+</a>
+
+<a class="cat" href="#shop">
+<div class="num">02 / SHOP</div>
+<div class="emo">🖨️</div>
+<h3>Printers & POS</h3>
+<p>
+Printers, receipt printers, POS systems and essential
+business equipment.
+</p>
+</a>
+
+<a class="cat" href="#shop">
+<div class="num">03 / SHOP</div>
+<div class="emo">🎧</div>
+<h3>Accessories</h3>
+<p>
+Chargers, mice, keyboards, headphones, cables,
+storage and other accessories.
+</p>
+</a>
+
+<a class="cat" href="#services">
+<div class="num">04 / SERVICES</div>
+<div class="emo">🛠️</div>
+<h3>IT Support & Repairs</h3>
+<p>
+Computer troubleshooting, repairs, software setup,
+maintenance and technical support.
+</p>
+</a>
+
+</div>
+
+</div>
+</section>
+
+<section class="shop" id="shop">
+<div class="wrap">
+
+<div class="headrow">
+<div>
+<div class="kicker">Computer Hub Store</div>
+<h2 class="h2">Shop technology.</h2>
+</div>
+
+<p class="desc">
+Browse our products and add what you need to your cart.
+Prices are displayed in Maloti (M).
+</p>
+</div>
+
+<div class="tools">
+
+<div class="search">
+<span>🔎</span>
+<input id="searchInput" type="search" placeholder="Search products...">
+</div>
+
+<div class="filters">
+<button class="filter active" data-filter="all">All</button>
+<button class="filter" data-filter="laptops">Laptops</button>
+<button class="filter" data-filter="printers">Printers</button>
+<button class="filter" data-filter="pos">POS</button>
+<button class="filter" data-filter="accessories">Accessories</button>
+</div>
+
+</div>
+
+<div class="products" id="productGrid"></div>
+
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="wrap">
+
+<div class="headrow">
+<div>
+<div class="kicker">Our Services</div>
+<h2 class="h2">Built around<br>your needs.</h2>
+</div>
+
+<p class="desc">
+Whether you need something printed, designed, repaired,
+installed or supplied, our team can help.
+</p>
+</div>
+
+<div class="serviceGrid">
+
+<div class="service">
+<div class="emo">🖨️</div>
+<h3>Printing Services</h3>
+<p>
+Black & white and colour printing, documents,
+school work, business documents, flyers and more.
+</p>
+<a href="#contact" class="btn white">Request Service</a>
+</div>
+
+<div class="service">
+<div class="emo">🎨</div>
+<h3>Graphic Design</h3>
+<p>
+Professional posters, business cards, logos,
+flyers, social media graphics and branding.
+</p>
+<a href="#contact" class="btn white">Get a Design</a>
+</div>
+
+<div class="service">
+<div class="emo">💻</div>
+<h3>Computer Repairs</h3>
+<p>
+Troubleshooting, software installation, system
+maintenance and computer problem solving.
+</p>
+<a href="#contact" class="btn white">Book Repair</a>
+</div>
+
+<div class="service">
+<div class="emo">🏢</div>
+<h3>Business IT</h3>
+<p>
+Technology solutions for businesses including
+POS systems, equipment and IT support.
+</p>
+<a href="#contact" class="btn white">Talk to Us</a>
+</div>
+
+<div class="service">
+<div class="emo">🛒</div>
+<h3>POS Solutions</h3>
+<p>
+POS equipment and solutions designed to help
+businesses manage sales and daily operations.
+</p>
+<a href="#shop" class="btn white">View Products</a>
+</div>
+
+<div class="service">
+<div class="emo">🔧</div>
+<h3>Technical Support</h3>
+<p>
+Professional assistance with computers, printers,
+software and other technology problems.
+</p>
+<a href="#contact" class="btn white">Get Support</a>
+</div>
+
+</div>
+
+</div>
+</section>
+<section class="about" id="about">
+<div class="wrap aboutGrid">
+
+<div>
+<div class="kicker">About Computer Hub</div>
+
+<h2 class="h2">
+Technology that<br>
+works for you.
+</h2>
+
+<p>
+Computer Hub is a technology, printing and design business
+based in Hlotse, Leribe. We help individuals, students,
+entrepreneurs and established businesses access reliable
+technology products and professional digital services.
+</p>
+
+<p>
+Our goal is simple: make technology easier, more accessible
+and more useful for everyday people and businesses.
+</p>
+
+<div class="checks">
+
+<div class="check">
+<i>✓</i>
+<span>Professional service</span>
+</div>
+
+<div class="check">
+<i>✓</i>
+<span>Quality technology products</span>
+</div>
+
+<div class="check">
+<i>✓</i>
+<span>Creative design solutions</span>
+</div>
+
+<div class="check">
+<i>✓</i>
+<span>Reliable technical support</span>
+</div>
+
+</div>
+</div>
+
+<div class="stats">
+
+<div class="statGrid">
+
+<div class="stat">
+<strong data-counter="100">0+</strong>
+<small>Projects & services</small>
+</div>
+
+<div class="stat">
+<strong data-counter="50">0+</strong>
+<small>Technology products</small>
+</div>
+
+<div class="stat">
+<strong data-counter="100">0%</strong>
+<small>Customer focused</small>
+</div>
+
+<div class="stat">
+<strong>Hlotse</strong>
+<small>Based in Leribe, Lesotho</small>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+
+<div class="headrow">
+<div>
+<div class="kicker">Why Computer Hub</div>
+<h2 class="h2">More than<br>just a tech shop.</h2>
+</div>
+
+<p class="desc">
+We combine products, creativity and technical knowledge
+to give customers one convenient place for their technology needs.
+</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<div class="emo">⚡</div>
+<h3>Fast Service</h3>
+<p>
+We value your time and work to provide efficient,
+straightforward service without unnecessary delays.
+</p>
+</div>
+
+<div class="feature">
+<div class="emo">🎯</div>
+<h3>Quality Focused</h3>
+<p>
+From designs to technology equipment, we aim to
+deliver practical solutions that meet your needs.
+</p>
+</div>
+
+<div class="feature">
+<div class="emo">💡</div>
+<h3>Smart Solutions</h3>
+<p>
+We help you choose technology and services that
+make sense for your personal or business needs.
+</p>
+</div>
+
+<div class="feature">
+<div class="emo">🤝</div>
+<h3>Customer First</h3>
+<p>
+We listen to what you need and help you find the
+right solution instead of simply selling products.
+</p>
+</div>
+
+<div class="feature">
+<div class="emo">🛠️</div>
+<h3>Technical Expertise</h3>
+<p>
+Get assistance with computer problems, software,
+printers, POS systems and other IT challenges.
+</p>
+</div>
+
+<div class="feature">
+<div class="emo">📍</div>
+<h3>Local & Accessible</h3>
+<p>
+Conveniently located in Hlotse, Leribe, making
+technology services easier to access locally.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="process">
+<div class="wrap">
+
+<div class="headrow">
+<div>
+<div class="kicker">How It Works</div>
+<h2 class="h2">Simple from<br>start to finish.</h2>
+</div>
+
+<p class="desc">
+Tell us what you need, and we'll help you move from
+idea or problem to a practical solution.
+</p>
+</div>
+
+<div class="steps">
+
+<div class="step">
+<b>01 — TELL US</b>
+<h3>Contact Us</h3>
+<p>
+Send us a WhatsApp message, call or email and
+tell us what you need.
+</p>
+</div>
+
+<div class="step">
+<b>02 — DISCUSS</b>
+<h3>Choose a Solution</h3>
+<p>
+We'll discuss your requirements and recommend
+the appropriate product or service.
+</p>
+</div>
+
+<div class="step">
+<b>03 — WORK</b>
+<h3>We Get It Done</h3>
+<p>
+Our team handles your printing, design, repair,
+setup or technology requirement.
+</p>
+</div>
+
+<div class="step">
+<b>04 — DELIVER</b>
+<h3>Ready to Use</h3>
+<p>
+You receive your completed service or product
+ready for use.
+</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="wrap">
+
+<div class="headrow">
+<div>
+<div class="kicker">FAQ</div>
+<h2 class="h2">Questions?<br>We've got answers.</h2>
+</div>
+
+<p class="desc">
+Here are some common questions. If you don't find
+what you're looking for, contact us directly.
+</p>
+</div>
+
+<div class="faq">
+
+<div class="faqItem">
+<button class="faqQ">
+<span>Where is Computer Hub located?</span>
+<span class="plus">＋</span>
+</button>
+
+<div class="faqA">
+Computer Hub is located in Hlotse, Leribe, Lesotho,
+at Tlasa Lesotho Funeral Services.
+</div>
+</div>
+
+<div class="faqItem">
+<button class="faqQ">
+<span>Can I order products through WhatsApp?</span>
+<span class="plus">＋</span>
+</button>
+
+<div class="faqA">
+Yes. You can add products to your cart and use the
+WhatsApp checkout button to send your order directly
+to Computer Hub.
+</div>
+</div>
+
+<div class="faqItem">
+<button class="faqQ">
+<span>Do you repair computers?</span>
+<span class="plus">＋</span>
+</button>
+
+<div class="faqA">
+Yes. We provide computer troubleshooting, software
+installation, maintenance and other technical support.
+Contact us with your problem so we can assist.
+</div>
+</div>
+
+<div class="faqItem">
+<button class="faqQ">
+<span>Do you offer graphic design services?</span>
+<span class="plus">＋</span>
+</button>
+
+<div class="faqA">
+Yes. We offer graphic design services including posters,
+business cards, flyers, logos, social media graphics
+and other branding materials.
+</div>
+</div>
+
+<div class="faqItem">
+<button class="faqQ">
+<span>Can businesses get IT support?</span>
+<span class="plus">＋</span>
+</button>
+
+<div class="faqA">
+Yes. We provide business technology solutions including
+POS equipment, IT equipment and technical support.
+</div>
+</div>
+
+<div class="faqItem">
+<button class="faqQ">
+<span>What payment or ordering method can I use?</span>
+<span class="plus">＋</span>
+</button>
+
+<div class="faqA">
+You can contact Computer Hub through WhatsApp, phone
+or email to discuss your order, service or quotation.
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap">
+
+<div class="headrow">
+<div>
+<div class="kicker">Get In Touch</div>
+<h2 class="h2">Let's work<br>together.</h2>
+</div>
+
+<p class="desc">
+Need a product, printing, design, repair or business IT
+solution? Send us a message and we'll get back to you.
+</p>
+</div>
+
+<div class="contactGrid">
+
+<div class="info">
+
+<h2>Computer Hub</h2>
+
+<p>
+Your local technology, printing, design and IT
+solutions partner in Hlotse.
+</p>
+
+<div class="details">
+
+<div class="detail">
+<div class="dicon">📍</div>
+<div>
+<small>Location</small>
+Hlotse, Leribe, Lesotho<br>
+Tlasa Lesotho Funeral Services
+</div>
+</div>
+
+<div class="detail">
+<div class="dicon">📞</div>
+<div>
+<small>Call / WhatsApp</small>
++266 53818152
+</div>
+</div>
+
+<div class="detail">
+<div class="dicon">✉️</div>
+<div>
+<small>Email</small>
+computerhubh@gmail.com
+</div>
+</div>
+
+</div>
+
+<div class="buttons" style="margin-top:28px">
+
+<a
+class="btn primary"
+href="https://wa.me/26653818152"
+target="_blank"
+>
+💬 WhatsApp
+</a>
+
+<a
+class="btn outline"
+href="tel:+26653818152"
+>
+📞 Call
+</a>
+
+</div>
+
+</div>
+
+<div class="form">
+
+<form id="contactForm">
+
+<div class="formGrid">
+
+<div class="field">
+<label for="name">Your Name</label>
+<input
+id="name"
+name="name"
+type="text"
+placeholder="Enter your name"
+required
+>
+</div>
+
+<div class="field">
+<label for="phone">Phone Number</label>
+<input
+id="phone"
+name="phone"
+type="tel"
+placeholder="+266..."
+required
+>
+</div>
+
+<div class="field">
+<label for="service">What do you need?</label>
+
+<select id="service" name="service">
+
+<option value="">Select a service</option>
+<option>Printing</option>
+<option>Graphic Design</option>
+<option>Computer Repair</option>
+<option>IT Support</option>
+<option>POS System</option>
+<option>Laptop / Computer</option>
+<option>Printer</option>
+<option>Accessories</option>
+<option>Business IT</option>
+<option>Other</option>
+
+</select>
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input
+id="email"
+name="email"
+type="email"
+placeholder="you@example.com"
+>
+</div>
+
+<div class="field full">
+<label for="message">Message</label>
+
+<textarea
+id="message"
+name="message"
+placeholder="Tell us what you need..."
+required
+></textarea>
+
+</div>
+
+<div class="field full">
+
+<div class="buttons">
+
+<button
+type="submit"
+class="btn primary"
+>
+Send via WhatsApp →
+</button>
+
+<button
+type="button"
+class="btn navy"
+id="emailBtn"
+>
+Send Email
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+
+<div class="wrap">
+
+<div class="footGrid">
+
+<div class="foot">
+
+<img class="footLogo" id="footerLogo" alt="Computer Hub">
+
+<p>
+Computer Hub — technology, printing, design,
+IT equipment and technical support in Hlotse,
+Leribe, Lesotho.
+</p>
+
+<div class="buttons" style="margin-top:18px">
+
+<a
+href="https://wa.me/26653818152"
+target="_blank"
+class="btn primary"
+>
+WhatsApp Us
+</a>
+
+</div>
+
+</div>
+
+<div class="foot">
+
+<h3>Quick Links</h3>
+
+<div class="flinks">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#services">Services</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+
+<div class="foot">
+
+<h3>Services</h3>
+
+<div class="flinks">
+<a href="#services">Printing</a>
+<a href="#services">Graphic Design</a>
+<a href="#services">Computer Repairs</a>
+<a href="#services">IT Support</a>
+<a href="#services">POS Solutions</a>
+<a href="#services">Business IT</a>
+</div>
+
+</div>
+
+<div class="foot">
+
+<h3>Contact</h3>
+
+<div class="flinks">
+<a href="tel:+26653818152">+266 53818152</a>
+<a href="mailto:computerhubh@gmail.com">computerhubh@gmail.com</a>
+<a href="#contact">Hlotse, Leribe</a>
+<a href="#contact">Lesotho</a>
+</div>
+
+</div>
+
+</div>
+
+<div class="bottom">
+
+<span>© <span id="year"></span> Computer Hub. All rights reserved.</span>
+
+<span>Technology • Design • Printing • IT</span>
+
+</div>
+
+</div>
+
+</footer>
+
+<div class="floatwa">
+<a
+href="https://wa.me/26653818152?text=Hello%20Computer%20Hub,%20I%20need%20assistance."
+target="_blank"
+aria-label="WhatsApp"
+>
+💬
+</a>
+</div>
+
+<button class="up" id="upBtn" aria-label="Back to top">↑</button>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="cartOverlay">
+
+<aside class="drawer">
+
+<div class="drawerHead">
+
+<h2>Your Cart</h2>
+
+<button
+class="close"
+id="closeCart"
+>
+×
+</button>
+
+</div>
+
+<div class="cartItems" id="cartItems">
+
+<div style="padding:30px 0;text-align:center;color:var(--muted)">
+Your cart is empty.
+</div>
+
+</div>
+
+<div class="cartFoot">
+
+<div class="row">
+<span>Total</span>
+<span id="cartTotal">M 0</span>
+</div>
+
+<button
+class="btn primary"
+style="width:100%"
+id="checkoutBtn"
+>
+Checkout via WhatsApp
+</button>
+
+</div>
+
+</aside>
+
+</div>
+
+<div class="modal" id="productModal">
+
+<div class="modalBox">
+
+<div class="modalTop">
+
+<h2>Product Details</h2>
+
+<button
+class="close"
+id="closeModal"
+>
+×
+</button>
+
+</div>
+
+<div id="modalContent"></div>
+
+</div>
+
+</div>
+
+<script>
+  
+/* ===================== EASY SETTINGS ===================== */
+const WA="26653818152";
+const EMAIL="computerhubh@gmail.com";
+const LOCATION="Hlotse, Leribe, Lesotho — Tlasa Lesotho Funeral Services";
+
+/* Change only the price numbers below. They are Maloti. */
+const PRODUCTS=[
+{id:1,name:"Business Laptop",cat:"computers",price:6999,icon:"💻",tag:"Popular",desc:"Reliable laptop for office, school, business and everyday work."},
+{id:2,name:"Gaming Laptop",cat:"computers",price:12999,icon:"🎮",tag:"Featured",desc:"Powerful performance for demanding applications and entertainment."},
+{id:3,name:"Desktop Computer",cat:"computers",price:8499,icon:"🖥️",tag:"Available",desc:"Complete desktop solution for business and home."},
+{id:4,name:"POS System",cat:"pos",price:8999,icon:"🧾",tag:"Business",desc:"Point-of-sale solution for shops, restaurants and businesses."},
+{id:5,name:"Receipt Printer",cat:"printers",price:1899,icon:"🖨️",tag:"Popular",desc:"Compact receipt printer for POS environments."},
+{id:6,name:"Office Printer",cat:"printers",price:3299,icon:"🖨️",tag:"Available",desc:"Printing solution for home and office use."},
+{id:7,name:"Laptop Charger",cat:"accessories",price:450,icon:"🔌",tag:"Essential",desc:"Replacement and compatible laptop chargers."},
+{id:8,name:"Wireless Mouse",cat:"accessories",price:180,icon:"🖱️",tag:"Popular",desc:"Comfortable wireless mouse for everyday work."},
+{id:9,name:"Keyboard",cat:"accessories",price:220,icon:"⌨️",tag:"Available",desc:"Reliable keyboard for office and home setups."},
+{id:10,name:"Computer Headset",cat:"accessories",price:350,icon:"🎧",tag:"New",desc:"Headset for calls, meetings and entertainment."},
+{id:11,name:"Flash Drive 64GB",cat:"storage",price:180,icon:"💾",tag:"Essential",desc:"Portable storage for documents and files."},
+{id:12,name:"External Hard Drive",cat:"storage",price:1200,icon:"💽",tag:"Popular",desc:"Additional storage for backups and large files."},
+{id:13,name:"SSD Drive",cat:"storage",price:950,icon:"💿",tag:"Performance",desc:"Fast storage upgrade for compatible computers."},
+{id:14,name:"Wi-Fi Router",cat:"accessories",price:650,icon:"📡",tag:"Networking",desc:"Networking equipment for reliable internet connectivity."},
+{id:15,name:"HDMI Cable",cat:"accessories",price:120,icon:"🔗",tag:"Essential",desc:"Connectivity cable for displays and devices."},
+{id:16,name:"Laptop Bag",cat:"accessories",price:450,icon:"🎒",tag:"Popular",desc:"Protective carrying solution for laptops."}
+];
+
+let cart=[],category="all";
+
+const money=n=>"M "+Number(n).toLocaleString("en-LS",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+
+function renderProducts(){
+let q=(document.getElementById("search").value||"").toLowerCase();
+
+let list=PRODUCTS.filter(p=>
+(category==="all"||p.cat===category)&&
+(`${p.name} ${p.cat} ${p.desc}`).toLowerCase().includes(q)
+);
+
+document.getElementById("products").innerHTML=list.length?
+list.map(p=>`
+<article class="product">
+
+<div class="pimg">
+<span class="tag">${p.tag}</span>
+${p.icon}
+</div>
+
+<div class="pbody">
+
+<div class="pcat">${p.cat}</div>
+
+<h3>${p.name}</h3>
+
+<p>${p.desc}</p>
+
+<div class="pfoot">
+<span class="price">${money(p.price)}</span>
+
+<button
+class="add"
+onclick="add(${p.id})"
+>
++
+</button>
+</div>
+
+<div class="pactions">
+
+<button
+class="btn navy small"
+onclick="details(${p.id})"
+>
+View Details
+</button>
+
+<button
+class="btn primary small"
+onclick="ask(${p.id})"
+>
+WhatsApp
+</button>
+
+</div>
+
+</div>
+</article>
+`).join("")
+
+:
+`
+<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)">
+<h3>No products found</h3>
+<p>Try another search or category.</p>
+</div>
+`;
+}
+
+function setCat(c,b){
+category=c;
+
+document.querySelectorAll(".filter")
+.forEach(x=>x.classList.remove("active"));
+
+b.classList.add("active");
+
+renderProducts();
+}
+
+function shopCategory(c){
+category=c;
+
+document.getElementById("shop")
+.scrollIntoView({behavior:"smooth"});
+
+document.querySelectorAll(".filter")
+.forEach(x=>x.classList.remove("active"));
+
+let b=[...document.querySelectorAll(".filter")]
+.find(x=>
+x.textContent.toLowerCase().includes(c)||
+c==="all"&&x.textContent==="All"
+);
+
+if(b)b.classList.add("active");
+
+renderProducts();
+}
+
+function focusSearch(){
+document.getElementById("shop")
+.scrollIntoView({behavior:"smooth"});
+
+setTimeout(()=>
+document.getElementById("search").focus()
+,500);
+}
+
+function add(id){
+
+let p=PRODUCTS.find(x=>x.id===id);
+
+let i=cart.findIndex(x=>x.id===id);
+
+if(i>=0)
+cart[i].qty++;
+
+else
+cart.push({...p,qty:1});
+
+updateCart();
+
+toast(p.name+" added to cart");
+}
+
+function change(id,n){
+
+let i=cart.findIndex(x=>x.id===id);
+
+if(i<0)return;
+
+cart[i].qty+=n;
+
+if(cart[i].qty<=0)
+cart.splice(i,1);
+
+updateCart();
+}
+
+function updateCart(){
+
+document.getElementById("count").textContent=
+cart.reduce((s,x)=>s+x.qty,0);
+
+let total=
+cart.reduce((s,x)=>s+x.price*x.qty,0);
+
+document.getElementById("total").textContent=
+money(total);
+
+document.getElementById("cartItems").innerHTML=
+cart.length?
+
+cart.map(x=>`
+<div class="cartItem">
+
+<div class="ciIcon">
+${x.icon}
+</div>
+
+<div class="ciInfo">
+
+<strong>${x.name}</strong>
+
+<small>${money(x.price)} each</small>
+
+<div class="qty">
+
+<button onclick="change(${x.id},-1)">
+−
+</button>
+
+<span>${x.qty}</span>
+
+<button onclick="change(${x.id},1)">
++
+</button>
+
+</div>
+
+</div>
+
+</div>
+`).join("")
+
+:
+`
+<p style="color:var(--muted);font-size:13px;padding:30px 0">
+Your cart is empty. Add something from the store.
+</p>
+`;
+}
+
+function openCart(){
+document.getElementById("cartOverlay")
+.classList.add("show");
+}
+
+function closeCart(){
+document.getElementById("cartOverlay")
+.classList.remove("show");
+}
+
+function outsideCart(e){
+if(e.target.id==="cartOverlay")
+closeCart();
+}
+
+function checkout(){
+
+if(!cart.length)
+return toast("Your cart is empty");
+
+let lines=cart.map((x,i)=>
+`${i+1}. ${x.name} x${x.qty} — ${money(x.price*x.qty)}`
+).join("%0A");
+
+let total=
+cart.reduce((s,x)=>s+x.price*x.qty,0);
+
+let msg=
+`Hello Computer Hub!%0A%0A`+
+`I would like to order/enquire about:%0A`+
+`${lines}%0A%0A`+
+`Estimated total: ${money(total)}%0A%0A`+
+`Please confirm availability. Thank you.`;
+
+window.open(
+`https://wa.me/${WA}?text=${msg}`,
+"_blank"
+);
+}
+
+function ask(id){
+
+let p=PRODUCTS.find(x=>x.id===id);
+
+window.open(
+`https://wa.me/${WA}?text=${
+encodeURIComponent(
+`Hello Computer Hub! I would like to enquire about ${p.name}. Please send me availability and details.`
+)
+}`,
+"_blank"
+);
+}
+
+function details(id){
+
+let p=PRODUCTS.find(x=>x.id===id);
+
+document.getElementById("mTitle").textContent=p.name;
+
+document.getElementById("mIcon").textContent=p.icon;
+
+document.getElementById("mPrice").textContent=
+money(p.price);
+
+document.getElementById("mDesc").textContent=
+p.desc;
+
+document.getElementById("mAdd").onclick=()=>{
+add(p.id);
+closeModal();
+};
+
+document.getElementById("mWA").onclick=()=>{
+ask(p.id);
+};
+
+document.getElementById("modal")
+.classList.add("show");
+}
+
+function closeModal(){
+document.getElementById("modal")
+.classList.remove("show");
+}
+
+function requestService(s){
+
+document.getElementById("fservice").value=s;
+
+document.getElementById("contact")
+.scrollIntoView({behavior:"smooth"});
+
+setTimeout(()=>
+document.getElementById("fmessage").focus()
+,500);
+}
+
+function sendForm(e){
+
+e.preventDefault();
+
+let name=document.getElementById("fname").value;
+
+let phone=document.getElementById("fphone").value;
+
+let service=document.getElementById("fservice").value;
+
+let message=document.getElementById("fmessage").value;
+
+let text=
+`Hello Computer Hub!%0A%0A`+
+`Name: ${encodeURIComponent(name)}%0A`+
+`Phone: ${encodeURIComponent(phone)}%0A`+
+`Service: ${encodeURIComponent(service)}%0A`+
+`Message: ${encodeURIComponent(message)}`;
+
+window.open(
+`https://wa.me/${WA}?text=${text}`,
+"_blank"
+);
+}
+
+function sendEmail(){
+
+let name=document.getElementById("fname").value;
+
+let phone=document.getElementById("fphone").value;
+
+let service=document.getElementById("fservice").value;
+
+let message=document.getElementById("fmessage").value;
+
+if(!name||!phone||!service||!message)
+return toast("Please complete the form first");
+
+let subject=
+encodeURIComponent(
+`Computer Hub Enquiry - ${service}`
+);
+
+let body=
+encodeURIComponent(
+`Name: ${name}
+Phone: ${phone}
+Service: ${service}
+
+${message}`
+);
+
+location.href=
+`mailto:${EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function faq(b){
+
+let item=b.parentElement;
+
+document.querySelectorAll(".faqItem")
+.forEach(x=>{
+if(x!==item)
+x.classList.remove("open");
+});
+
+item.classList.toggle("open");
+}
+  /* ===================== EASY SETTINGS ===================== */
+const WA="26653818152";
+const EMAIL="computerhubh@gmail.com";
+const LOCATION="Hlotse, Leribe, Lesotho — Tlasa Lesotho Funeral Services";
+
+/* Change only the price numbers below. They are Maloti. */
+const PRODUCTS=[
+{id:1,name:"Business Laptop",cat:"computers",price:6999,icon:"💻",tag:"Popular",desc:"Reliable laptop for office, school, business and everyday work."},
+{id:2,name:"Gaming Laptop",cat:"computers",price:12999,icon:"🎮",tag:"Featured",desc:"Powerful performance for demanding applications and entertainment."},
+{id:3,name:"Desktop Computer",cat:"computers",price:8499,icon:"🖥️",tag:"Available",desc:"Complete desktop solution for business and home."},
+{id:4,name:"POS System",cat:"pos",price:8999,icon:"🧾",tag:"Business",desc:"Point-of-sale solution for shops, restaurants and businesses."},
+{id:5,name:"Receipt Printer",cat:"printers",price:1899,icon:"🖨️",tag:"Popular",desc:"Compact receipt printer for POS environments."},
+{id:6,name:"Office Printer",cat:"printers",price:3299,icon:"🖨️",tag:"Available",desc:"Printing solution for home and office use."},
+{id:7,name:"Laptop Charger",cat:"accessories",price:450,icon:"🔌",tag:"Essential",desc:"Replacement and compatible laptop chargers."},
+{id:8,name:"Wireless Mouse",cat:"accessories",price:180,icon:"🖱️",tag:"Popular",desc:"Comfortable wireless mouse for everyday work."},
+{id:9,name:"Keyboard",cat:"accessories",price:220,icon:"⌨️",tag:"Available",desc:"Reliable keyboard for office and home setups."},
+{id:10,name:"Computer Headset",cat:"accessories",price:350,icon:"🎧",tag:"New",desc:"Headset for calls, meetings and entertainment."},
+{id:11,name:"Flash Drive 64GB",cat:"storage",price:180,icon:"💾",tag:"Essential",desc:"Portable storage for documents and files."},
+{id:12,name:"External Hard Drive",cat:"storage",price:1200,icon:"💽",tag:"Popular",desc:"Additional storage for backups and large files."},
+{id:13,name:"SSD Drive",cat:"storage",price:950,icon:"💿",tag:"Performance",desc:"Fast storage upgrade for compatible computers."},
+{id:14,name:"Wi-Fi Router",cat:"accessories",price:650,icon:"📡",tag:"Networking",desc:"Networking equipment for reliable internet connectivity."},
+{id:15,name:"HDMI Cable",cat:"accessories",price:120,icon:"🔗",tag:"Essential",desc:"Connectivity cable for displays and devices."},
+{id:16,name:"Laptop Bag",cat:"accessories",price:450,icon:"🎒",tag:"Popular",desc:"Protective carrying solution for laptops."}
+];
+
+let cart=[],category="all";
+
+const money=n=>"M "+Number(n).toLocaleString("en-LS",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+
+function renderProducts(){
+let q=(document.getElementById("search").value||"").toLowerCase();
+
+let list=PRODUCTS.filter(p=>
+(category==="all"||p.cat===category)&&
+(`${p.name} ${p.cat} ${p.desc}`).toLowerCase().includes(q)
+);
+
+document.getElementById("products").innerHTML=list.length?
+list.map(p=>`
+<article class="product">
+
+<div class="pimg">
+<span class="tag">${p.tag}</span>
+${p.icon}
+</div>
+
+<div class="pbody">
+
+<div class="pcat">${p.cat}</div>
+
+<h3>${p.name}</h3>
+
+<p>${p.desc}</p>
+
+<div class="pfoot">
+<span class="price">${money(p.price)}</span>
+
+<button
+class="add"
+onclick="add(${p.id})"
+>
++
+</button>
+</div>
+
+<div class="pactions">
+
+<button
+class="btn navy small"
+onclick="details(${p.id})"
+>
+View Details
+</button>
+
+<button
+class="btn primary small"
+onclick="ask(${p.id})"
+>
+WhatsApp
+</button>
+
+</div>
+
+</div>
+</article>
+`).join("")
+
+:
+`
+<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)">
+<h3>No products found</h3>
+<p>Try another search or category.</p>
+</div>
+`;
+}
+
+function setCat(c,b){
+category=c;
+
+document.querySelectorAll(".filter")
+.forEach(x=>x.classList.remove("active"));
+
+b.classList.add("active");
+
+renderProducts();
+}
+
+function shopCategory(c){
+category=c;
+
+document.getElementById("shop")
+.scrollIntoView({behavior:"smooth"});
+
+document.querySelectorAll(".filter")
+.forEach(x=>x.classList.remove("active"));
+
+let b=[...document.querySelectorAll(".filter")]
+.find(x=>
+x.textContent.toLowerCase().includes(c)||
+c==="all"&&x.textContent==="All"
+);
+
+if(b)b.classList.add("active");
+
+renderProducts();
+}
+
+function focusSearch(){
+document.getElementById("shop")
+.scrollIntoView({behavior:"smooth"});
+
+setTimeout(()=>
+document.getElementById("search").focus()
+,500);
+}
+
+function add(id){
+
+let p=PRODUCTS.find(x=>x.id===id);
+
+let i=cart.findIndex(x=>x.id===id);
+
+if(i>=0)
+cart[i].qty++;
+
+else
+cart.push({...p,qty:1});
+
+updateCart();
+
+toast(p.name+" added to cart");
+}
+
+function change(id,n){
+
+let i=cart.findIndex(x=>x.id===id);
+
+if(i<0)return;
+
+cart[i].qty+=n;
+
+if(cart[i].qty<=0)
+cart.splice(i,1);
+
+updateCart();
+}
+
+function updateCart(){
+
+document.getElementById("count").textContent=
+cart.reduce((s,x)=>s+x.qty,0);
+
+let total=
+cart.reduce((s,x)=>s+x.price*x.qty,0);
+
+document.getElementById("total").textContent=
+money(total);
+
+document.getElementById("cartItems").innerHTML=
+cart.length?
+
+cart.map(x=>`
+<div class="cartItem">
+
+<div class="ciIcon">
+${x.icon}
+</div>
+
+<div class="ciInfo">
+
+<strong>${x.name}</strong>
+
+<small>${money(x.price)} each</small>
+
+<div class="qty">
+
+<button onclick="change(${x.id},-1)">
+−
+</button>
+
+<span>${x.qty}</span>
+
+<button onclick="change(${x.id},1)">
++
+</button>
+
+</div>
+
+</div>
+
+</div>
+`).join("")
+
+:
+`
+<p style="color:var(--muted);font-size:13px;padding:30px 0">
+Your cart is empty. Add something from the store.
+</p>
+`;
+}
+
+function openCart(){
+document.getElementById("cartOverlay")
+.classList.add("show");
+}
+
+function closeCart(){
+document.getElementById("cartOverlay")
+.classList.remove("show");
+}
+
+function outsideCart(e){
+if(e.target.id==="cartOverlay")
+closeCart();
+}
+
+function checkout(){
+
+if(!cart.length)
+return toast("Your cart is empty");
+
+let lines=cart.map((x,i)=>
+`${i+1}. ${x.name} x${x.qty} — ${money(x.price*x.qty)}`
+).join("%0A");
+
+let total=
+cart.reduce((s,x)=>s+x.price*x.qty,0);
+
+let msg=
+`Hello Computer Hub!%0A%0A`+
+`I would like to order/enquire about:%0A`+
+`${lines}%0A%0A`+
+`Estimated total: ${money(total)}%0A%0A`+
+`Please confirm availability. Thank you.`;
+
+window.open(
+`https://wa.me/${WA}?text=${msg}`,
+"_blank"
+);
+}
+
+function ask(id){
+
+let p=PRODUCTS.find(x=>x.id===id);
+
+window.open(
+`https://wa.me/${WA}?text=${
+encodeURIComponent(
+`Hello Computer Hub! I would like to enquire about ${p.name}. Please send me availability and details.`
+)
+}`,
+"_blank"
+);
+}
+
+function details(id){
+
+let p=PRODUCTS.find(x=>x.id===id);
+
+document.getElementById("mTitle").textContent=p.name;
+
+document.getElementById("mIcon").textContent=p.icon;
+
+document.getElementById("mPrice").textContent=
+money(p.price);
+
+document.getElementById("mDesc").textContent=
+p.desc;
+
+document.getElementById("mAdd").onclick=()=>{
+add(p.id);
+closeModal();
+};
+
+document.getElementById("mWA").onclick=()=>{
+ask(p.id);
+};
+
+document.getElementById("modal")
+.classList.add("show");
+}
+
+function closeModal(){
+document.getElementById("modal")
+.classList.remove("show");
+}
+
+function requestService(s){
+
+document.getElementById("fservice").value=s;
+
+document.getElementById("contact")
+.scrollIntoView({behavior:"smooth"});
+
+setTimeout(()=>
+document.getElementById("fmessage").focus()
+,500);
+}
+
+function sendForm(e){
+
+e.preventDefault();
+
+let name=document.getElementById("fname").value;
+
+let phone=document.getElementById("fphone").value;
+
+let service=document.getElementById("fservice").value;
+
+let message=document.getElementById("fmessage").value;
+
+let text=
+`Hello Computer Hub!%0A%0A`+
+`Name: ${encodeURIComponent(name)}%0A`+
+`Phone: ${encodeURIComponent(phone)}%0A`+
+`Service: ${encodeURIComponent(service)}%0A`+
+`Message: ${encodeURIComponent(message)}`;
+
+window.open(
+`https://wa.me/${WA}?text=${text}`,
+"_blank"
+);
+}
+
+function sendEmail(){
+
+let name=document.getElementById("fname").value;
+
+let phone=document.getElementById("fphone").value;
+
+let service=document.getElementById("fservice").value;
+
+let message=document.getElementById("fmessage").value;
+
+if(!name||!phone||!service||!message)
+return toast("Please complete the form first");
+
+let subject=
+encodeURIComponent(
+`Computer Hub Enquiry - ${service}`
+);
+
+let body=
+encodeURIComponent(
+`Name: ${name}
+Phone: ${phone}
+Service: ${service}
+
+${message}`
+);
+
+location.href=
+`mailto:${EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function faq(b){
+
+let item=b.parentElement;
+
+document.querySelectorAll(".faqItem")
+.forEach(x=>{
+if(x!==item)
+x.classList.remove("open");
+});
+
+item.classList.toggle("open");
+}
+<section id="why">
+  <div class="container">
+    <div class="headrow">
+      <div>
+        <div class="kicker">Why Computer Hub</div>
+        <h2 class="h2">Built Around You.</h2>
+      </div>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <div class="emo">💰</div>
+        <h3>Affordable Options</h3>
+        <p>Technology and services that can match different needs and budgets.</p>
+      </article>
+
+      <article class="feature">
+        <div class="emo">⚡</div>
+        <h3>Fast Service</h3>
+        <p>We make printing, design and technical requests simple and convenient.</p>
+      </article>
+
+      <article class="feature">
+        <div class="emo">🎯</div>
+        <h3>Professional Work</h3>
+        <p>Quality, attention to detail and practical results matter to us.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <div class="headrow">
+      <div>
+        <div class="kicker">Simple Process</div>
+        <h2 class="h2">From Request To Result.</h2>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <b>STEP 01</b>
+        <h3>Tell Us</h3>
+        <p>Contact Computer Hub and tell us what you need.</p>
+      </div>
+
+      <div class="step">
+        <b>STEP 02</b>
+        <h3>Choose</h3>
+        <p>We help you choose the right product or service.</p>
+      </div>
+
+      <div class="step">
+        <b>STEP 03</b>
+        <h3>Confirm</h3>
+        <p>Confirm your order, design or service requirements.</p>
+      </div>
+
+      <div class="step">
+        <b>STEP 04</b>
+        <h3>Done</h3>
+        <p>We work on your request and get it ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="headrow">
+      <div>
+        <div class="kicker">FAQ</div>
+        <h2 class="h2">Questions?</h2>
+      </div>
+    </div>
+
+    <div class="faq">
+
+      <div class="faqitem">
+        <button class="faqq" onclick="faq(this)">
+          What does Computer Hub sell?
+          <span class="plus">＋</span>
+        </button>
+        <div class="faqa">
+          Laptops, computers, POS systems, printers, chargers, storage devices,
+          accessories, networking equipment and other IT products.
+        </div>
+      </div>
+
+      <div class="faqitem">
+        <button class="faqq" onclick="faq(this)">
+          Do you offer printing services?
+          <span class="plus">＋</span>
+        </button>
+        <div class="faqa">
+          Yes. Computer Hub provides professional printing and related creative services.
+        </div>
+      </div>
+
+      <div class="faqitem">
+        <button class="faqq" onclick="faq(this)">
+          Can I request graphic design?
+          <span class="plus">＋</span>
+        </button>
+        <div class="faqa">
+          Yes. Request logos, posters, business designs, social media graphics
+          and other creative work.
+        </div>
+      </div>
+
+      <div class="faqitem">
+        <button class="faqq" onclick="faq(this)">
+          Can I order through WhatsApp?
+          <span class="plus">＋</span>
+        </button>
+        <div class="faqa">
+          Yes. Add products to the cart and use WhatsApp checkout.
+          The site prepares your order message automatically.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="headrow">
+      <div>
+        <div class="kicker">Get In Touch</div>
+        <h2 class="h2">Let's Work Together.</h2>
+      </div>
+
+      <p class="desc">
+        Have a printing job, design request, computer problem or equipment requirement?
+        Send an enquiry and our team will get back to you.
+      </p>
+    </div>
+
+    <div class="contactgrid">
+
+      <div class="contactinfo">
+
+        <div class="contactcard">
+          <div class="cicon">📍</div>
+          <div>
+            <small>Location</small>
+            <strong>Hlotse, Leribe, Lesotho</strong>
+            <p>Tlasa Lesotho Funeral Services</p>
+          </div>
+        </div>
+
+        <div class="contactcard">
+          <div class="cicon">📞</div>
+          <div>
+            <small>Call / WhatsApp</small>
+            <strong>+266 53818152</strong>
+            <p>Available for enquiries and orders.</p>
+          </div>
+        </div>
+
+        <div class="contactcard">
+          <div class="cicon">✉️</div>
+          <div>
+            <small>Email</small>
+            <strong>computerhubh@gmail.com</strong>
+            <p>Send us your requirements.</p>
+          </div>
+        </div>
+
+        <div class="contactactions">
+          <button class="btn primary" onclick="wa('Hello Computer Hub! I would like to make an enquiry.')">
+            WhatsApp Us →
+          </button>
+
+          <a class="btn dark" href="tel:+26653818152">
+            Call Us
+          </a>
+        </div>
+
+      </div>
+
+      <form class="contactform" onsubmit="sendWhats(event)">
+
+        <div class="formrow">
+
+          <label>
+            Name
+            <input id="name" type="text" placeholder="Your name" required>
+          </label>
+
+          <label>
+            Phone
+            <input id="phone" type="tel" placeholder="+266..." required>
+          </label>
+
+        </div>
+
+        <label>
+          Service
+          <select id="service" required>
+            <option value="">Select a service</option>
+            <option>Printing</option>
+            <option>Graphic Design</option>
+            <option>Computer Repair</option>
+            <option>IT Support</option>
+            <option>POS Systems</option>
+            <option>Laptop / Computer</option>
+            <option>Printer</option>
+            <option>Accessories</option>
+            <option>Business IT</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>
+          Message
+          <textarea
+            id="message"
+            rows="6"
+            placeholder="Tell us what you need..."
+            required
+          ></textarea>
+        </label>
+
+        <div class="formbuttons">
+
+          <button class="btn primary" type="submit">
+            Send via WhatsApp →
+          </button>
+
+          <button class="btn dark" type="button" onclick="sendEmail()">
+            Send via Email
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletterbox">
+
+      <div>
+        <div class="kicker">Stay Connected</div>
+        <h2>Technology updates from Computer Hub.</h2>
+        <p>
+          Subscribe with your email for Computer Hub updates, offers and services.
+        </p>
+      </div>
+
+      <form onsubmit="subscribe(event)" class="newsletterform">
+        <input
+          id="sub"
+          type="email"
+          placeholder="Your email address"
+          required
+        >
+        <button class="btn primary" type="submit">
+          Subscribe
+        </button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+
+    <div class="footergrid">
+
+      <div class="footerbrand">
+        <a class="brand" href="#home">
+          <img src="data:image/jpeg;base64,
+            ENSsFn8v809wmt6mWZDvUUh+oRJEKSV06lBepCjjLsYQo77+z5tF3IsIJQ4+UFXei+bLcGUwYHEz739GLwq7qglWV3v8btnQtAntWQzmcD559W1z1SA0HMEoyMDYhS6BC9zVobo4wR2d0amriL6fpSyOSOLB24vAV/dzjSIgGGCiKJbsmV1OlcYJ+9oZXyhnBp2DCn5gZp6v8sdCmLYpQA0gWWp0TcZzw43V2OjgWD9FV6ltKP7S1tW6nw2/DioGnbarvnLPbDOkw0wxuwaE0yUo7XOU0PNnGhjl6/GsU99dAhmqAXDc+Fx3/28Et6R9NRxBgGZUkxe1ilwViIHEPUFiR72Hp48MxGyklKlPp+08mTFBO7g8vYgiDQYs71pIsWfqL2zacgYcJOrrE4xQ6WTiYLgZ7nGt8WdPtbxzCUXftD/JDjhoOgAckai57h0jUqzIotR+H4ZJ/8zdNkgquWql1M4Q2GjztWIpNaRc9iDJA5RiKft43aZY89SKz50l4/b4+iVZmDoaojAAACVQGzQAAA5dugAAAADm/guL9c9/HU8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" alt="Computer Hub"><p>Shop. Repair. Design. Print.<br>Hlotse, Leribe, Lesotho.</p></div><div><h4>Company</h4><div class="flinks"><a href="#about">About</a><a href="#services">Services</a><a href="#why">Why Us</a><a href="#contact">Contact</a></div></div><div><h4>Shop</h4><div class="flinks"><a href="#shop" onclick="shopCategory('computers')">Computers</a><a href="#shop" onclick="shopCategory('pos')">POS</a><a href="#shop" onclick="shopCategory('printers')">Printers</a><a href="#shop" onclick="shopCategory('accessories')">Accessories</a></div></div><div><h4>Contact</h4><div class="flinks"><a href="tel:+26653818152">+266 53818152</a><a href="mailto:computerhubh@gmail.com">computerhubh@gmail.com</a><a target="_blank" href="https://wa.me/26653818152">WhatsApp</a><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Tlasa+Lesotho+Funeral+Services+Hlotse+Leribe+Lesotho">Hlotse, Leribe</a></div></div></div><div class="bottom"><span>© <span id="year"></span> Computer Hub. All Rights Reserved.</span><span>Shop. Repair. Design. Print.</span></div></div></footer>
+
+<button class="totop" id="totop" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<a class="floatwa" target="_blank" href="https://wa.me/26653818152?text=Hello%20Computer%20Hub%2C%20I%20would%20like%20to%20make%20an%20enquiry.">💬</a>
+
+<div class="overlay" id="overlay" onclick="outsideCart(event)"><aside class="drawer"><div class="drawerhead"><div><div class="kicker">Your Selection</div><h2>Cart</h2></div><button class="close" onclick="closeCart()">✕</button></div><div class="drawerbody" id="cartbody"></div><div class="drawerfoot"><div class="total"><span>Total</span><span id="total">M 0.00</span></div><button class="btn primary" style="width:100%" onclick="checkout()">Checkout via WhatsApp →</button><button class="btn dark" style="width:100%;margin-top:7px" onclick="clearCart()">Clear Cart</button></div></aside></div>
+
+<div class="modalwrap" id="modal" onclick="outsideModal(event)"><div class="modal"><div class="modaltop"><div><div class="kicker">Product Details</div><h2 id="mtitle"></h2></div><button class="close" onclick="closeModal()">✕</button></div><div class="modalgrid"><div class="modalvisual" id="micon"></div><div><div class="pcat" id="mcat"></div><p id="mdesc"></p><h3 id="mprice"></h3><button class="btn primary" id="madd">Add to cart</button><button class="btn dark" id="mwa" style="margin-left:6px">Ask on WhatsApp</button></div></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA="26653818152",EMAIL="computerhubh@gmail.com";
+const PRODUCTS=[
+{id:1,name:"Business Laptop",cat:"computers",price:6999,icon:"💻",tag:"Popular",desc:"Reliable laptop for office, school and everyday work."},
+{id:2,name:"Gaming Laptop",cat:"computers",price:12999,icon:"🎮",tag:"Featured",desc:"Powerful laptop for demanding applications and gaming."},
+{id:3,name:"Desktop Computer",cat:"computers",price:8499,icon:"🖥️",tag:"Available",desc:"Complete desktop setup for business and home."},
+{id:4,name:"POS System",cat:"pos",price:8999,icon:"🧾",tag:"Business",desc:"Point-of-sale solution for shops and businesses."},
+{id:5,name:"Receipt Printer",cat:"printers",price:1799,icon:"🖨️",tag:"Popular",desc:"Compact receipt printer for POS environments."},
+{id:6,name:"Office Printer",cat:"printers",price:3299,icon:"🖨️",tag:"Available",desc:"Practical printing solution for home and office."},
+{id:7,name:"Laptop Charger",cat:"accessories",price:450,icon:"🔌",tag:"Essential",desc:"Replacement and compatible laptop chargers."},
+{id:8,name:"Wireless Mouse",cat:"accessories",price:180,icon:"🖱️",tag:"Popular",desc:"Comfortable wireless mouse for everyday work."},
+{id:9,name:"Keyboard",cat:"accessories",price:220,icon:"⌨️",tag:"Available",desc:"Reliable keyboard for office and home setups."},
+{id:10,name:"Computer Headset",cat:"accessories",price:350,icon:"🎧",tag:"New",desc:"Headset for calls, meetings and entertainment."},
+{id:11,name:"Flash Drive 64GB",cat:"storage",price:180,icon:"💾",tag:"Essential",desc:"Portable storage for documents and files."},
+{id:12,name:"External Hard Drive",cat:"storage",price:1299,icon:"💽",tag:"Popular",desc:"Additional storage for backups and large files."},
+{id:13,name:"SSD Drive",cat:"storage",price:999,icon:"💿",tag:"Performance",desc:"Fast storage upgrade for compatible computers."},
+{id:14,name:"Wi-Fi Router",cat:"accessories",price:650,icon:"📡",tag:"Networking",desc:"Networking equipment for internet connectivity."},
+{id:15,name:"HDMI Cable",cat:"accessories",price:150,icon:"🔗",tag:"Essential",desc:"Connectivity cable for displays and devices."},
+{id:16,name:"Laptop Bag",cat:"accessories",price:420,icon:"🎒",tag:"Popular",desc:"Protective carrying solution for laptops."}
+];
+
+let filter="all",cart=[];
+
+const money=n=>"M "+Number(n).toLocaleString("en-LS",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const toast=m=>{
+ let x=document.getElementById("toast");
+ x.textContent=m;
+ x.classList.add("show");
+ clearTimeout(window.tt);
+ window.tt=setTimeout(()=>x.classList.remove("show"),2400)
+};
+
+function wa(m){
+ open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")
+}
+
+function list(){
+ let q=(document.getElementById("search").value||"").toLowerCase();
+ return PRODUCTS.filter(p=>
+  (filter==="all"||p.cat===filter)&&
+  (!q||(`${p.name} ${p.cat} ${p.desc}`).toLowerCase().includes(q))
+ )
+}
+
+function render(){
+ document.getElementById("products").innerHTML=list().map(p=>`
+ <article class="prod">
+  <div class="pvisual">
+   <span class="tag">${p.tag}</span>${p.icon}
+  </div>
+  <div class="pbody">
+   <div class="pcat">${p.cat}</div>
+   <h3>${p.name}</h3>
+   <p>${p.desc}</p>
+   <div class="pfoot">
+    <span class="price">${money(p.price)}</span>
+    <button class="add" onclick="add(${p.id})">+</button>
+   </div>
+   <div class="pactions">
+    <button class="btn dark small" onclick="view(${p.id})">View</button>
+    <button class="btn primary small" onclick="ask(${p.id})">Ask</button>
+   </div>
+  </div>
+ </article>`).join("")||
+ '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)">🔎<h3>No products found</h3></div>'
+}
+
+function setFilter(f,b){
+ filter=f;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ render()
+}
+
+function shopCategory(f){
+ filter=f;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.f===f));
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+ render()
+}
+
+function focusSearch(){
+ document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+ setTimeout(()=>document.getElementById("search").focus(),400)
+}
+
+function add(id){
+ let p=PRODUCTS.find(x=>x.id===id),i=cart.find(x=>x.id===id);
+ i?i.qty++:cart.push({...p,qty:1});
+ updateCart();
+ toast(p.name+" added to cart")
+}
+
+function qty(id,d){
+ let i=cart.find(x=>x.id===id);
+ if(!i)return;
+ i.qty+=d;
+ if(i.qty<1)cart=cart.filter(x=>x.id!==id);
+ updateCart()
+}
+
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ let b=document.getElementById("cartbody");
+
+ if(!cart.length){
+  b.innerHTML='<div class="empty">🛒<h3>Your cart is empty</h3><p>Add products from the store.</p></div>';
+  document.getElementById("total").textContent="M 0.00";
+  return
+ }
+
+ b.innerHTML=cart.map(x=>`
+ <div class="cartitem">
+  <div class="thumb">${x.icon}</div>
+  <div class="cartinfo">
+   <strong>${x.name}</strong>
+   <small>${money(x.price)} each</small>
+   <div class="qty">
+    <button onclick="qty(${x.id},-1)">−</button>
+    <b>${x.qty}</b>
+    <button onclick="qty(${x.id},1)">+</button>
+   </div>
+  </div>
+  <b>${money(x.price*x.qty)}</b>
+ </div>`).join("");
+
+ document.getElementById("total").textContent=
+ money(cart.reduce((s,x)=>s+x.price*x.qty,0))
+}
+
+function openCart(){
+ document.getElementById("overlay").classList.add("show")
+}
+
+function closeCart(){
+ document.getElementById("overlay").classList.remove("show")
+}
+
+function outsideCart(e){
+ if(e.target.id==="overlay")closeCart()
+}
+
+function clearCart(){
+ cart=[];
+ updateCart();
+ toast("Cart cleared")
+}
+
+function checkout(){
+ if(!cart.length)return toast("Your cart is empty");
+
+ let items=cart.map((x,i)=>
+  `${i+1}. ${x.name} x${x.qty} — ${money(x.price*x.qty)}`
+ ).join("\n");
+
+ let t=cart.reduce((s,x)=>s+x.price*x.qty,0);
+
+ wa(
+  "Hello Computer Hub!\n\n"+
+  "I would like to enquire/order for:\n\n"+
+  items+
+  "\n\nEstimated total: "+money(t)+
+  "\n\nPlease confirm availability and final price."
+ )
+}
+
+function view(id){
+ let p=PRODUCTS.find(x=>x.id===id);
+
+ document.getElementById("mtitle").textContent=p.name;
+ document.getElementById("micon").textContent=p.icon;
+ document.getElementById("mcat").textContent=p.cat;
+ document.getElementById("mdesc").textContent=p.desc;
+ document.getElementById("mprice").textContent=money(p.price);
+
+ document.getElementById("madd").onclick=()=>{
+  add(id);
+  closeModal()
+ };
+
+ document.getElementById("mwa").onclick=()=>ask(id);
+
+ document.getElementById("modal").classList.add("show")
+}
+
+function ask(id){
+ let p=PRODUCTS.find(x=>x.id===id);
+ wa(`Hello Computer Hub! I am interested in ${p.name} (${money(p.price)}). Is it available?`)
+}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("show")
+}
+
+function outsideModal(e){
+ if(e.target.id==="modal")closeModal()
+}
+
+function requestService(s){
+ document.getElementById("service").value=s;
+ document.getElementById("contact").scrollIntoView({behavior:"smooth"})
+}
+
+function sendWhats(e){
+ e.preventDefault();
+
+ const n=document.getElementById("name");
+ const p=document.getElementById("phone");
+ const sv=document.getElementById("service");
+ const m=document.getElementById("message");
+
+ wa(
+  `Hello Computer Hub!\n\n`+
+  `Name: ${n.value}\n`+
+  `Phone: ${p.value}\n`+
+  `Service: ${sv.value}\n`+
+  `Message: ${m.value}`
+ )
+}
+
+function sendEmail(){
+ if(!name.value||!phone.value||!service.value||!message.value)
+  return toast("Please complete the form first");
+
+ location.href=
+ `mailto:${EMAIL}?subject=${
+ encodeURIComponent("Computer Hub Enquiry — "+service.value)
+ }&body=${
+ encodeURIComponent(
+ `Name: ${name.value}\nPhone: ${phone.value}\nService: ${service.value}\n\nMessage:\n${message.value}`
+ )
+ }`
+}
+
+function subscribe(e){
+ e.preventDefault();
+
+ location.href=
+ `mailto:${EMAIL}?subject=${
+ encodeURIComponent("Computer Hub Newsletter Subscription")
+ }&body=${
+ encodeURIComponent(
+ "Please add this email to the Computer Hub mailing list: "+sub.value
+ )
+ }`
+}
+
+function faq(b){
+ let i=b.parentElement;
+
+ document.querySelectorAll(".faqitem").forEach(x=>
+  x!==i&&x.classList.remove("open")
+ );
+
+ i.classList.toggle("open")
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+
+ let d=document.body.classList.contains("dark");
+
+ localStorage.setItem(
+  "ch-theme",
+  d?"dark":"light"
+ );
+
+ theme.textContent=d?"☀":"☾"
+}
+
+function toggleMenu(){
+ links.classList.toggle("open")
+}
+
+document.querySelectorAll(".links a").forEach(a=>
+ a.onclick=()=>links.classList.remove("open")
+);
+
+document.getElementById("year").textContent=
+ new Date().getFullYear();
+
+render();
+updateCart();
+
+if(localStorage.getItem("ch-theme")==="dark"){
+ document.body.classList.add("dark");
+ theme.textContent="☀"
+}
+
+let seen=false;
+
+new IntersectionObserver(e=>{
+ if(e[0].isIntersecting&&!seen){
+  seen=true;
+
+  document.querySelectorAll(".counter").forEach(el=>{
+   let n=0,t=+el.dataset.t;
+
+   let iv=setInterval(()=>{
+    n+=Math.ceil(t/45);
+
+    if(n>=t){
+     n=t;
+     clearInterval(iv)
+    }
+
+    el.textContent=n
+   },30)
+  })
+ }
+}).observe(document.querySelector(".stats"));
+
+addEventListener("scroll",()=>
+ totop.classList.toggle("show",scrollY>500)
+);
+
+addEventListener("load",()=>
+ setTimeout(()=>{
+  loader.style.opacity=0;
+
+  setTimeout(()=>
+   loader.remove(),500
+  )
+ },450)
+);
+</script>
+</body>
+</html>
+
+  
+
+
+
+
+  
+
