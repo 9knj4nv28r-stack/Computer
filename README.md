@@ -1,2 +1,2 @@
-# Computer
+# MyPOS
 Business 
